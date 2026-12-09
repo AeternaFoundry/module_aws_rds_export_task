@@ -9,5 +9,13 @@ resource "aws_rds_export_task" "rds_export_tasks" {
   export_only            = each.value.export_only
   region                 = each.value.region
   s3_prefix              = each.value.s3_prefix
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

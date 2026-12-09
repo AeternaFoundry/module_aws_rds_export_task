@@ -11,6 +11,9 @@ Optional:
     - export_only
     - region
     - s3_prefix
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -22,6 +25,10 @@ EOT
     export_only            = optional(list(string))
     region                 = optional(string)
     s3_prefix              = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
